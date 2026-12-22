@@ -1,8 +1,10 @@
 # rattle-starter
 
+[![Check the proofs](https://github.com/rattle-school/rattle-starter/actions/workflows/check.yml/badge.svg)](https://github.com/rattle-school/rattle-starter/actions/workflows/check.yml)
+
 A small [Rattle](https://github.com/anthropics/rattle) project to copy: one function, one promise, and a proof that it always keeps it. No 4–6 hour compiler build.
 
-From [Rattle School](https://rattle.school/), an independent project. Not made or endorsed by Anthropic.
+From [Rattle School](https://rattle.school/), an independent project. Not made or endorsed by Anthropic. Our [download guide](https://rattle.school/download/) explains every step below.
 
 ## What you need
 
@@ -26,7 +28,7 @@ cd rattle-starter
 bazel build //:first && bazel-bin/first; echo $?
 ```
 
-The last line should be `7`, the program's answer. The first build also proves Rattle's own library, which took about five minutes in our test. After that, a change takes seconds.
+The last line should be `7`, the program's answer. The first build also proves Rattle's own library, which took five to seven minutes in our tests. After that, a change takes seconds.
 
 `setup.sh` downloads the free, unofficial [rattle-tools](https://github.com/rattle-tools/rattle-toolchain) build into `toolchain/`. It stops unless the compiler inside is identical to the one Rattle School built from Anthropic's source.
 
@@ -51,10 +53,26 @@ Run the last command again. The build fails, nothing runs, and Rattle shows inpu
 
 To start your own project, press **Use this template** on GitHub. Your copy checks its proofs on every push.
 
-New to contracts? Start with [Lesson 1](https://rattle.school/lesson/).
+## Learn more
+
+- [Lesson 1](https://rattle.school/lesson/): why a function can pass its tests and still be wrong.
+- [Playground](https://play.rattle.school/): exercises with hints, in your browser.
+- [What is Rattle?](https://rattle.school/what-is-rattle/) and [Rattle vs Rust](https://rattle.school/rattle-vs-rust/).
+- [Anthropic's language guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md).
+
+## If it doesn't work
+
+- **`setup.sh` stops:** its message says what is missing or wrong.
+- **The first build is killed:** it probably ran out of memory. Close other programs and run it again.
+- **Windows:** WSL 2 should work, but we haven't tried it.
+- **Anything else:** [open an issue](https://github.com/rattle-school/rattle-starter/issues) with the last lines of the output.
 
 ## Keep in mind
 
 Rattle is an unmaintained, unaudited research preview. Don't use it in production, and only check code you trust.
 
-[Apache License 2.0](LICENSE)
+## License
+
+The files in this repository are under the [Apache License 2.0](LICENSE), copyright 2026 Rattle School. You can copy and change them, including for your own projects.
+
+The compiler isn't part of this repository. `setup.sh` downloads it from rattle-tools, and its own licenses come with it in `toolchain/`. Rattle is copyright Anthropic, under the Apache License 2.0. See [NOTICE](NOTICE).

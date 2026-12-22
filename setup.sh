@@ -3,11 +3,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION=0.2.0
-ARCHIVE=rattle-$VERSION-linux-x86_64.tar.gz
-URL=https://github.com/rattle-tools/rattle-toolchain/releases/download/v$VERSION/$ARCHIVE
-ARCHIVE_SHA256=a6bd5c569f2d0d807fcdf1638fa00a08abf07a3fa051013fc587f759c2a55da7
-# Rattle School built the same compiler from Anthropic's source, commit 3237c14.
+ARCHIVE=rattle-3237c14-linux-x86_64.tar.gz
+URL=https://github.com/rattle-school/rattle-toolchain/releases/download/3237c14-1/$ARCHIVE
+ARCHIVE_SHA256=f7617c3ebba78de26fa8404bbdf28a98fce983dd30350ae16591f0786d5bc47f
+# The compiler inside, built from Anthropic's source, commit 3237c14.
 COMPILER_SHA256=f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0
 
 stop() { echo "setup: $*" >&2; exit 1; }
@@ -29,7 +28,7 @@ fi
 rm -rf toolchain.tmp
 mkdir toolchain.tmp
 trap 'rm -rf toolchain.tmp' EXIT
-echo "setup: downloading $ARCHIVE (105 MB)"
+echo "setup: downloading $ARCHIVE (109 MB)"
 curl -fL --retry 3 -o "toolchain.tmp/$ARCHIVE" "$URL"
 matches "$ARCHIVE_SHA256" "toolchain.tmp/$ARCHIVE" || stop "the archive's hash is wrong. Nothing was installed."
 mkdir toolchain.tmp/unpacked

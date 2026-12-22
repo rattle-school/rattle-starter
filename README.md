@@ -30,7 +30,7 @@ bazel build //:first && bazel-bin/first; echo $?
 
 The last line should be `7`, the program's answer. The first build also proves Rattle's own library, which took five to seven minutes in our tests. After that, a change takes seconds.
 
-`setup.sh` downloads the free, unofficial [rattle-tools](https://github.com/rattle-tools/rattle-toolchain) build into `toolchain/`. It stops unless the compiler inside is identical to the one Rattle School built from Anthropic's source.
+`setup.sh` downloads [our free, unofficial build](https://github.com/rattle-school/rattle-toolchain) of Rattle into `toolchain/`, and stops if its hash is wrong.
 
 ## Break it
 
@@ -75,4 +75,4 @@ Rattle is an unmaintained, unaudited research preview. Don't use it in productio
 
 The files in this repository are under the [Apache License 2.0](LICENSE), copyright 2026 Rattle School. You can copy and change them, including for your own projects.
 
-The compiler isn't part of this repository. `setup.sh` downloads it from rattle-tools, and its own licenses come with it in `toolchain/`. Rattle is copyright Anthropic, under the Apache License 2.0. See [NOTICE](NOTICE).
+The compiler isn't part of this repository. `setup.sh` downloads it from [rattle-toolchain](https://github.com/rattle-school/rattle-toolchain), and its own licenses come with it in `toolchain/`. Rattle is copyright Anthropic, under the Apache License 2.0. See [NOTICE](NOTICE).

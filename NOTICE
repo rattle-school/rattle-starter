@@ -3,6 +3,6 @@ Copyright 2026 Rattle School
 
 An independent project. Not made, endorsed or reviewed by Anthropic.
 
-setup.sh downloads the rattle-tools build of Rattle, which is not part of this
+setup.sh downloads Rattle School's build of Rattle, which is not part of this
 repository. It carries its own licenses:
-https://github.com/rattle-tools/rattle-toolchain
+https://github.com/rattle-school/rattle-toolchain

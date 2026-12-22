@@ -8,7 +8,7 @@ From [Rattle School](https://rattle.school/), an independent project. Not made o
 
 ## What you need
 
-- x86-64 Linux with AVX2, 16 GB of memory, 10 GB of free disk and an internet connection. No such machine? [The playground](https://play.rattle.school/) runs in your browser.
+- x86-64 Linux with AVX2, 16 GB of memory, 10 GB of free disk and an internet connection. No such machine? [Open this project in GitHub Codespaces](#in-your-browser-with-github-codespaces), or try [the playground](https://play.rattle.school/).
 - GCC, Git, curl, Python 3 and Bazel 9.3.1. On Debian or Ubuntu:
 
 ```bash
@@ -31,6 +31,20 @@ bazel build //:first && bazel-bin/first; echo $?
 The last line should be `7`, the program's answer. The first build also proves Rattle's own library, which took five to seven minutes in our tests. After that, a change takes seconds.
 
 `setup.sh` downloads [our free, unofficial build](https://github.com/rattle-school/rattle-toolchain) of Rattle into `toolchain/`, and stops if its hash is wrong.
+
+## In your browser, with GitHub Codespaces
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/rattle-school/rattle-starter?quickstart=1)
+
+This opens the project on a Linux machine at GitHub, under your own GitHub account. The tools and the compiler install themselves. When that is done, run this in the terminal. The first time takes several minutes:
+
+```bash
+bazel build //:first && bazel-bin/first; echo $?
+```
+
+**What it costs:** Rattle needs the 4-core machine. A free personal account includes 120 core hours a month, so about 30 hours on it, and 15 GB-months of storage. Without a payment method, GitHub stops you at the limit. With one, it can charge you for more. [GitHub's prices](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces) (checked in December 2026).
+
+**Stop it when you finish.** Closing the tab doesn't. On [github.com/codespaces](https://github.com/codespaces), press **…** next to it, then **Stop codespace**. If you forget, GitHub stops it after 30 minutes without activity, unless you changed that setting. A stopped codespace still uses storage, so delete it when you no longer need it.
 
 ## Break it
 

@@ -1,0 +1,8 @@
+{
+  "name": "Rattle starter",
+  "build": { "dockerfile": "Dockerfile" },
+  // Rattle needs 16 GB of memory. On GitHub Codespaces this picks the 4-core machine.
+  "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
+  // Downloads the compiler and checks its hash, before the editor is ready to use.
+  "onCreateCommand": "./setup.sh"
+}

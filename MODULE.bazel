@@ -1,0 +1,7 @@
+bazel_dep(name = "rattle")
+
+# setup.sh puts the compiler and its library here.
+local_path_override(
+    module_name = "rattle",
+    path = "toolchain/rattle",
+)

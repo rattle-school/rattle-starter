@@ -1,0 +1,35 @@
+name: Check the proofs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, to notice if the download changes or disappears
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # The weekly run is for the original repository, not for copies of it.
+    if: github.event_name != 'schedule' || github.repository == 'rattle-school/rattle-starter'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc libc6-dev git curl python3
+          cd "$RUNNER_TEMP"
+          curl -fLo bazel https://releases.bazel.build/9.3.1/release/bazel-9.3.1-linux-x86_64
+          echo "7f775b54bbec487efaf0f49ccda1d2ed02cd34f582edfdd6aeeec76e39ef585c  bazel" | sha256sum -c -
+          sudo install bazel /usr/local/bin/bazel
+      - name: Download the compiler
+        run: ./setup.sh
+      - name: Check every proof
+        run: bazel build //...
+      - name: Follow the README, and break the proof on purpose
+        if: github.repository == 'rattle-school/rattle-starter'
+        run: .github/check.sh

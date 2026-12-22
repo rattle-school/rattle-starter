@@ -1,0 +1,13 @@
+#![total]
+
+fn max(x: u8, y: u8) -> u8
+    ensures { x ≤ result × y ≤ result × (result ≡ x ⊎ result ≡ y) }
+{
+    if x < y { y } else { x }
+}
+
+fn main() -> u8
+    ensures { result ≡ 7 }
+{
+    max(3, 7)
+}

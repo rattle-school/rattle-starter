@@ -30,7 +30,7 @@ Swap the two answers, so that it returns the smaller number:
 if x < y { x } else { y }
 ```
 
-Then run this in the terminal:
+Then click into the terminal, which also saves the file, and run:
 
 ```bash
 ./try.sh

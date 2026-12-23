@@ -12,6 +12,8 @@
     "vscode": {
       "settings": {
         "workbench.startupEditor": "none",
+        // Save as soon as you click into the terminal, so that a proof never runs on an old file.
+        "files.autoSave": "onFocusChange",
         "workbench.editorAssociations": { "START-HERE.md": "vscode.markdown.preview.editor" },
         // Close enough for colours. Otherwise the editor takes .rt files for the R language.
         "files.associations": { "*.rt": "rust" },

@@ -36,13 +36,9 @@ The last line should be `7`, the program's answer. The first build also proves R
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/rattle-school/rattle-starter?quickstart=1)
 
-This makes your own copy of the project on a Linux machine at GitHub, under your GitHub account. The tools and the compiler install themselves, which took under two minutes in our test. If the editor asks whether you trust the authors, it needs a yes to open the terminal. Then run this there:
+This makes your own copy of the project on a Linux machine at GitHub, under your GitHub account. The tools and the compiler install themselves, which took under two minutes in our test. If the editor asks whether you trust the authors, it needs a yes to open the terminal.
 
-```bash
-bazel build //:first && bazel-bin/first; echo $?
-```
-
-The first time took eight minutes in our test. A warning about high CPU use is normal while it runs.
+Then follow [the page that opens](START-HERE.md): prove the program, break it and change it. The first proof starts by itself and took eight minutes in our test.
 
 **What it costs:** Rattle needs the 4-core machine. A free personal account includes 120 core hours a month, so about 30 hours on it, and 15 GB-months of storage. One codespace takes about 8 GB. Without a payment method, GitHub stops you at the limit. With one, it can charge you for more. [GitHub's prices](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces) (checked in December 2026).
 

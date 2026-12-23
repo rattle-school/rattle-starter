@@ -4,5 +4,18 @@
   // Rattle needs 16 GB of memory. On GitHub Codespaces this picks the 4-core machine.
   "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
   // Downloads the compiler and checks its hash, before the editor is ready to use.
-  "onCreateCommand": "./setup.sh"
+  "onCreateCommand": "./setup.sh",
+  // Starts the first proof in the terminal. Later it only takes seconds.
+  "postAttachCommand": "./try.sh",
+  "customizations": {
+    // The first file is the one on screen.
+    "codespaces": { "openFiles": ["START-HERE.md", "src/main.rt"] },
+    "vscode": {
+      "settings": {
+        "workbench.startupEditor": "none",
+        "workbench.editorAssociations": { "START-HERE.md": "vscode.markdown.preview.editor" },
+        "workbench.secondarySideBar.defaultVisibility": "hidden"
+      }
+    }
+  }
 }

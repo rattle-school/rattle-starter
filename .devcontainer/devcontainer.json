@@ -5,16 +5,18 @@
   "hostRequirements": { "cpus": 4, "memory": "16gb", "storage": "32gb" },
   // Downloads the compiler and checks its hash, before the editor is ready to use.
   "onCreateCommand": "./setup.sh",
-  // Starts the first proof in the terminal. Later it only takes seconds.
-  "postAttachCommand": "./try.sh",
+  // Opens the Start here page and starts the first proof. Later the proof only takes seconds.
+  "postAttachCommand": "code src/main.rt START-HERE.md; ./try.sh",
   "customizations": {
-    // The first file is the one on screen.
-    "codespaces": { "openFiles": ["START-HERE.md", "src/main.rt"] },
+    "codespaces": { "openFiles": ["src/main.rt"] },
     "vscode": {
       "settings": {
         "workbench.startupEditor": "none",
         "workbench.editorAssociations": { "START-HERE.md": "vscode.markdown.preview.editor" },
-        "workbench.secondarySideBar.defaultVisibility": "hidden"
+        // Close enough for colours. Otherwise the editor takes .rt files for the R language.
+        "files.associations": { "*.rt": "rust" },
+        // No warning boxes around × and other proof symbols.
+        "editor.unicodeHighlight.ambiguousCharacters": false
       }
     }
   }
